@@ -1,0 +1,60 @@
+# FitPulse AI · Orquestación local (PostgreSQL + API)
+# Ruta: docker-compose.yml
+#
+#   cp .env.example .env            (Windows: copy .env.example .env)
+#   docker compose up -d --build    (o: podman compose up -d --build)
+#   http://localhost:8000/docs
+#
+# schema.sql y seed.sql se ejecutan automáticamente la PRIMERA vez que se crea el
+# volumen. Para recargarlos: docker compose down -v && docker compose up -d --build
+#
+# Nota: si ya tienes PostgreSQL instalado en Windows usando el puerto 5432,
+# pon POSTGRES_PORT=5433 en .env para que no choquen.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: fitpulse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fitpulse}
+      POSTGRES_USER: ${POSTGRES_USER:-fitpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fitpulse}
+      TZ: Europe/Madrid
+      PGTZ: Europe/Madrid
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./database/migrations/001_program_templates.sql:/docker-entrypoint-initdb.d/03_programs.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: fitpulse-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Dentro de la red de Docker la BD se llama "db" y escucha en 5432.
+      DATABASE_URL: postgresql://${POSTGRES_USER:-fitpulse}:${POSTGRES_PASSWORD:-fitpulse}@db:5432/${POSTGRES_DB:-fitpulse}
+      JWT_SECRET: ${JWT_SECRET:-cambia-esto-por-un-secreto-largo}
+      JWT_ACCESS_MINUTES: ${JWT_ACCESS_MINUTES:-15}
+      JWT_REFRESH_DAYS: ${JWT_REFRESH_DAYS:-7}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_MOCK_FAIL_MODE: ${AI_MOCK_FAIL_MODE:-none}
+      AI_TIMEOUT_S: ${AI_TIMEOUT_S:-20}
+      AI_MAX_RETRIES: ${AI_MAX_RETRIES:-2}
+      TZ: Europe/Madrid
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+volumes:
+  pgdata:
