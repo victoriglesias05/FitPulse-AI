@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "session_type": "reduced",
+  "estimated_duration_min": 40,
+  "exercises": [
+    {"exercise_id": 4,  "sets": 3, "reps_min": 8,  "reps_max": 10, "rest_seconds": 90, "target_rpe": 7.0, "replaces_exercise_id": null, "note": null},
+    {"exercise_id": 10, "sets": 3, "reps_min": 8,  "reps_max": 12, "rest_seconds": 90, "target_rpe": 7.0, "replaces_exercise_id": null, "note": null},
+    {"exercise_id": 28, "sets": 2, "reps_min": 10, "reps_max": 12, "rest_seconds": 75, "target_rpe": 7.0, "replaces_exercise_id": null, "note": null},
+    {"exercise_id": 13, "sets": 3, "reps_min": 12, "reps_max": 15, "rest_seconds": 60, "target_rpe": null, "replaces_exercise_id": 11, "note": "Sin poleas hoy: remo con banda en lugar de jalón."}
+  ],
+  "rationale": "Fatiga 6/10 y 6 h de sueño: se mantienen los básicos con una serie menos y RPE 7, y se sustituye el jalón por remo con banda porque hoy no hay máquina de poleas.",
+  "warnings": ["Si notas molestias articulares, detén la serie."]
+}

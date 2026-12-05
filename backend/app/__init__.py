@@ -1,0 +1,1 @@
+"""FitPulse AI · backend FastAPI."""

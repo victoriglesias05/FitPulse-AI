@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "is_valid_input": true,
+  "confidence": 0.78,
+  "dishes": [
+    {"name": "Ensalada César con pollo", "portion_description": "plato individual (~350 g)", "estimated": {"kcal": 520, "protein_g": 38, "carbs_g": 22, "fat_g": 31}, "confidence": 0.7},
+    {"name": "Lubina a la plancha con verduras", "portion_description": "plato individual (~400 g)", "estimated": {"kcal": 430, "protein_g": 42, "carbs_g": 18, "fat_g": 20}, "confidence": 0.75},
+    {"name": "Hamburguesa con patatas fritas", "portion_description": "plato individual (~450 g)", "estimated": {"kcal": 1050, "protein_g": 42, "carbs_g": 88, "fat_g": 58}, "confidence": 0.8}
+  ],
+  "recommendations": [
+    {"dish_index": 1, "reason": "Alta en proteína y moderada en grasa; encaja con un objetivo de déficit."},
+    {"dish_index": 0, "reason": "Buena proteína; pide la salsa aparte para reducir grasa."}
+  ],
+  "warnings": ["Estimación orientativa: las raciones reales pueden variar."]
+}

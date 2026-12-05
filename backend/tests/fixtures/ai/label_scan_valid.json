@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "is_valid_input": true,
+  "confidence": 0.92,
+  "product_name": "Barrita proteica sabor cacao",
+  "serving_size_g": 45,
+  "per_100g": {"kcal": 380, "protein_g": 33, "carbs_g": 35, "fat_g": 12, "sugars_g": 4, "fiber_g": 12, "salt_g": 0.4},
+  "per_serving": {"kcal": 171, "protein_g": 14.9, "carbs_g": 15.8, "fat_g": 5.4, "sugars_g": 1.8, "fiber_g": 5.4, "salt_g": 0.2},
+  "warnings": []
+}

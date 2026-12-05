@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[project]
+name = "fitpulse-backend"
+version = "0.3.0"
+description = "API REST de FitPulse AI: entrenamiento adaptativo por fatiga y escáner nutricional multimodal."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.29",
+    "pyjwt>=2.8",
+    "bcrypt>=4.1",
+    "httpx>=0.27",
+    "python-multipart>=0.0.9",
+    "pillow>=10.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "db: requiere una base de datos con schema.sql + seed.sql (variable DATABASE_URL)",
+    "api: pruebas de la API FastAPI contra la base de datos real",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
