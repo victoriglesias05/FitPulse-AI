@@ -1,0 +1,9 @@
+<!--
+  Ruta: mobile_app/android/app/src/debug/AndroidManifest.xml
+  Solo en DEBUG: permite HTTP sin cifrar para hablar con la API local
+  (http://10.0.2.2:8000 desde el emulador). En release se usaría HTTPS.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:usesCleartextTraffic="true"/>
+</manifest>

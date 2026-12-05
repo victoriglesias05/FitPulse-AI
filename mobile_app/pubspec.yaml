@@ -1,0 +1,23 @@
+name: fitpulse_app
+description: "FitPulse AI · entrenamiento adaptativo por fatiga y escáner nutricional."
+publish_to: "none"
+version: 0.4.0+1
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.2.0
+  dio: ^5.9.0
+  flutter_secure_storage: ^10.0.0
+  image_picker: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
