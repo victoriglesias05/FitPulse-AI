@@ -1,0 +1,251 @@
+{
+  "$defs": {
+    "NutrientsPer100g": {
+      "additionalProperties": false,
+      "properties": {
+        "carbs_g": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Carbs G",
+          "type": "number"
+        },
+        "fat_g": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Fat G",
+          "type": "number"
+        },
+        "fiber_g": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fiber G"
+        },
+        "kcal": {
+          "description": "El límite físico es ~900 kcal/100 g (grasa pura).",
+          "maximum": 900,
+          "minimum": 0,
+          "title": "Kcal",
+          "type": "number"
+        },
+        "protein_g": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Protein G",
+          "type": "number"
+        },
+        "salt_g": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Salt G"
+        },
+        "sugars_g": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sugars G"
+        }
+      },
+      "required": [
+        "kcal",
+        "protein_g",
+        "carbs_g",
+        "fat_g"
+      ],
+      "title": "NutrientsPer100g",
+      "type": "object"
+    },
+    "NutrientsPerServing": {
+      "additionalProperties": false,
+      "properties": {
+        "carbs_g": {
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Carbs G",
+          "type": "number"
+        },
+        "fat_g": {
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Fat G",
+          "type": "number"
+        },
+        "fiber_g": {
+          "anyOf": [
+            {
+              "maximum": 200,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fiber G"
+        },
+        "kcal": {
+          "maximum": 3000,
+          "minimum": 0,
+          "title": "Kcal",
+          "type": "number"
+        },
+        "protein_g": {
+          "maximum": 300,
+          "minimum": 0,
+          "title": "Protein G",
+          "type": "number"
+        },
+        "salt_g": {
+          "anyOf": [
+            {
+              "maximum": 50,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Salt G"
+        },
+        "sugars_g": {
+          "anyOf": [
+            {
+              "maximum": 500,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sugars G"
+        }
+      },
+      "required": [
+        "kcal",
+        "protein_g",
+        "carbs_g",
+        "fat_g"
+      ],
+      "title": "NutrientsPerServing",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "confidence": {
+      "description": "Confianza de la IA entre 0 y 1.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "is_valid_input": {
+      "description": "False si la foto no es una etiqueta nutricional legible.",
+      "title": "Is Valid Input",
+      "type": "boolean"
+    },
+    "per_100g": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NutrientsPer100g"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "per_serving": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NutrientsPerServing"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "product_name": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Product Name"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "serving_size_g": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 2000,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Serving Size G"
+    },
+    "warnings": {
+      "description": "Avisos para mostrar al usuario.",
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 5,
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "is_valid_input",
+    "confidence"
+  ],
+  "title": "LabelScanAI",
+  "type": "object"
+}

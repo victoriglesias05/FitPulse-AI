@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "DishNutrients": {
+      "additionalProperties": false,
+      "properties": {
+        "carbs_g": {
+          "maximum": 400,
+          "minimum": 0,
+          "title": "Carbs G",
+          "type": "number"
+        },
+        "fat_g": {
+          "maximum": 250,
+          "minimum": 0,
+          "title": "Fat G",
+          "type": "number"
+        },
+        "kcal": {
+          "maximum": 3000,
+          "minimum": 0,
+          "title": "Kcal",
+          "type": "number"
+        },
+        "protein_g": {
+          "maximum": 250,
+          "minimum": 0,
+          "title": "Protein G",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kcal",
+        "protein_g",
+        "carbs_g",
+        "fat_g"
+      ],
+      "title": "DishNutrients",
+      "type": "object"
+    },
+    "DishRecommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "dish_index": {
+          "description": "Índice en la lista `dishes`.",
+          "minimum": 0,
+          "title": "Dish Index",
+          "type": "integer"
+        },
+        "reason": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dish_index",
+        "reason"
+      ],
+      "title": "DishRecommendation",
+      "type": "object"
+    },
+    "MenuDish": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "description": "Confianza de la IA entre 0 y 1.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "estimated": {
+          "$ref": "#/$defs/DishNutrients"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+        },
+        "portion_description": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Portion Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "portion_description",
+        "estimated",
+        "confidence"
+      ],
+      "title": "MenuDish",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "La IA identifica platos y propone; el backend calcula el saldo y filtra.",
+  "properties": {
+    "confidence": {
+      "description": "Confianza de la IA entre 0 y 1.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "dishes": {
+      "items": {
+        "$ref": "#/$defs/MenuDish"
+      },
+      "maxItems": 15,
+      "title": "Dishes",
+      "type": "array"
+    },
+    "is_valid_input": {
+      "description": "False si la foto no es una carta, menú o plato.",
+      "title": "Is Valid Input",
+      "type": "boolean"
+    },
+    "recommendations": {
+      "items": {
+        "$ref": "#/$defs/DishRecommendation"
+      },
+      "maxItems": 3,
+      "title": "Recommendations",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "warnings": {
+      "description": "Avisos para mostrar al usuario.",
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 5,
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "is_valid_input",
+    "confidence"
+  ],
+  "title": "MenuScanAI",
+  "type": "object"
+}

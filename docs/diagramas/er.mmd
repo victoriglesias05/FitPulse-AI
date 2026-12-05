@@ -1,0 +1,124 @@
+%% FitPulse AI · Diagrama entidad-relación (Mermaid)
+%% Ruta: docs/diagramas/er.mmd
+%% Render: https://mermaid.live o extensión Mermaid de VS Code → exportar PNG a docs/diagramas/er.png
+erDiagram
+    USERS ||--o| USER_PROFILES : "tiene"
+    USERS ||--o{ WORKOUT_ROUTINES : "crea"
+    USERS ||--o{ DAILY_CHECKINS : "registra"
+    USERS ||--o{ WORKOUT_SESSIONS : "realiza"
+    USERS ||--o{ AI_SCAN_HISTORY : "escanea"
+    USERS ||--o{ NUTRITION_LOGS : "anota"
+
+    WORKOUT_ROUTINES ||--|{ ROUTINE_EXERCISES : "contiene"
+    EXERCISES ||--o{ ROUTINE_EXERCISES : "se usa en"
+    EXERCISES ||--o{ EXERCISE_EQUIPMENT : "requiere"
+    EQUIPMENT ||--o{ EXERCISE_EQUIPMENT : "es requerido"
+
+    DAILY_CHECKINS ||--o{ CHECKIN_EQUIPMENT : "dispone de"
+    EQUIPMENT ||--o{ CHECKIN_EQUIPMENT : "disponible"
+    DAILY_CHECKINS |o--o| WORKOUT_SESSIONS : "condiciona"
+    WORKOUT_ROUTINES |o--o{ WORKOUT_SESSIONS : "planifica"
+    WORKOUT_SESSIONS ||--o{ SESSION_ADJUSTMENTS : "se ajusta"
+
+    AI_SCAN_HISTORY |o--o{ NUTRITION_LOGS : "origina"
+
+    USERS {
+        bigint id PK
+        citext email UK
+        text password_hash "bcrypt"
+        text role "user | admin"
+        timestamptz ai_consent_at
+    }
+    USER_PROFILES {
+        bigint user_id PK, FK
+        date birth_date
+        text sex
+        numeric height_cm "100-250"
+        numeric weight_kg "30-300"
+        text activity_level
+        text goal "deficit | maintenance | surplus"
+        int target_kcal "calculado"
+    }
+    EQUIPMENT {
+        smallint id PK
+        text code UK
+        text name
+    }
+    EXERCISES {
+        bigint id PK
+        text name UK
+        text muscle_group
+        text movement_pattern
+        smallint difficulty "1-3"
+    }
+    EXERCISE_EQUIPMENT {
+        bigint exercise_id PK, FK
+        smallint equipment_id PK, FK
+    }
+    WORKOUT_ROUTINES {
+        bigint id PK
+        bigint user_id FK
+        text name
+        boolean is_active "una activa por usuario"
+    }
+    ROUTINE_EXERCISES {
+        bigint id PK
+        bigint routine_id FK
+        bigint exercise_id FK
+        smallint day_of_week "1-7"
+        smallint position
+        smallint sets "1-10"
+        smallint reps_min
+        smallint reps_max
+        smallint rest_seconds
+    }
+    DAILY_CHECKINS {
+        bigint id PK
+        bigint user_id FK
+        date checkin_date "UK con user_id"
+        smallint fatigue "1-10"
+        numeric sleep_hours "0-24"
+        smallint sleep_quality "1-5"
+        smallint available_minutes
+    }
+    CHECKIN_EQUIPMENT {
+        bigint checkin_id PK, FK
+        smallint equipment_id PK, FK
+    }
+    WORKOUT_SESSIONS {
+        bigint id PK
+        bigint user_id FK
+        bigint routine_id FK
+        bigint checkin_id FK, UK
+        date session_date
+        text status
+    }
+    SESSION_ADJUSTMENTS {
+        bigint id PK
+        bigint session_id FK
+        text source "rules | ai | fallback"
+        text risk_level "low | moderate | high | blocked"
+        jsonb original_plan
+        jsonb adjusted_plan
+        text rationale
+        boolean is_applied
+    }
+    AI_SCAN_HISTORY {
+        bigint id PK
+        bigint user_id FK
+        text scan_type "label | menu"
+        char image_sha256
+        text status
+        jsonb result
+        numeric confidence
+    }
+    NUTRITION_LOGS {
+        bigint id PK
+        bigint user_id FK
+        bigint scan_id FK
+        date log_date
+        text meal_type
+        text source "manual | scan_label | scan_menu"
+        numeric kcal
+        boolean is_estimate
+    }

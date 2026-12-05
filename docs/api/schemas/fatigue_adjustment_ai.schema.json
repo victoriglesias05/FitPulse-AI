@@ -1,0 +1,152 @@
+{
+  "$defs": {
+    "AdjustedExercise": {
+      "additionalProperties": false,
+      "properties": {
+        "exercise_id": {
+          "description": "Debe pertenecer a la lista de IDs permitidos.",
+          "minimum": 1,
+          "title": "Exercise Id",
+          "type": "integer"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "replaces_exercise_id": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ejercicio del plan original al que sustituye, si aplica.",
+          "title": "Replaces Exercise Id"
+        },
+        "reps_max": {
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Reps Max",
+          "type": "integer"
+        },
+        "reps_min": {
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Reps Min",
+          "type": "integer"
+        },
+        "rest_seconds": {
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Rest Seconds",
+          "type": "integer"
+        },
+        "sets": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Sets",
+          "type": "integer"
+        },
+        "target_rpe": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Rpe"
+        }
+      },
+      "required": [
+        "exercise_id",
+        "sets",
+        "reps_min",
+        "reps_max",
+        "rest_seconds"
+      ],
+      "title": "AdjustedExercise",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Propuesta de sesión adaptada. Es una *propuesta*: las reglas tienen la última palabra.",
+  "properties": {
+    "estimated_duration_min": {
+      "maximum": 240,
+      "minimum": 5,
+      "title": "Estimated Duration Min",
+      "type": "integer"
+    },
+    "exercises": {
+      "items": {
+        "$ref": "#/$defs/AdjustedExercise"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Exercises",
+      "type": "array"
+    },
+    "rationale": {
+      "description": "Justificación legible para el usuario.",
+      "maxLength": 600,
+      "minLength": 20,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_type": {
+      "enum": [
+        "normal",
+        "reduced",
+        "deload",
+        "mobility"
+      ],
+      "title": "Session Type",
+      "type": "string"
+    },
+    "warnings": {
+      "description": "Avisos para mostrar al usuario.",
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 5,
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_type",
+    "estimated_duration_min",
+    "exercises",
+    "rationale"
+  ],
+  "title": "FatigueAdjustmentAI",
+  "type": "object"
+}

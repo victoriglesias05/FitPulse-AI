@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "PlannedExercise": {
+      "additionalProperties": false,
+      "properties": {
+        "exercise_id": {
+          "minimum": 1,
+          "title": "Exercise Id",
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 3,
+          "title": "Name",
+          "type": "string"
+        },
+        "reps_max": {
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Reps Max",
+          "type": "integer"
+        },
+        "reps_min": {
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Reps Min",
+          "type": "integer"
+        },
+        "rest_seconds": {
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Rest Seconds",
+          "type": "integer"
+        },
+        "sets": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Sets",
+          "type": "integer"
+        },
+        "target_rpe": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Rpe"
+        }
+      },
+      "required": [
+        "exercise_id",
+        "name",
+        "sets",
+        "reps_min",
+        "reps_max",
+        "rest_seconds"
+      ],
+      "title": "PlannedExercise",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "estimated_duration_min": {
+      "maximum": 300,
+      "minimum": 5,
+      "title": "Estimated Duration Min",
+      "type": "integer"
+    },
+    "exercises": {
+      "items": {
+        "$ref": "#/$defs/PlannedExercise"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Exercises",
+      "type": "array"
+    },
+    "session_type": {
+      "enum": [
+        "normal",
+        "reduced",
+        "deload",
+        "mobility"
+      ],
+      "title": "Session Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_type",
+    "estimated_duration_min",
+    "exercises"
+  ],
+  "title": "SessionPlan",
+  "type": "object"
+}
